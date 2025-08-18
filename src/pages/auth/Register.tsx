@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -16,102 +17,132 @@ const Register = () => {
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div className="space-y-6">
               <div className="bg-background p-6 rounded-lg shadow-sm">
-                <div className="grid grid-cols-3 gap-4 mb-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="firstName">First Name</Label>
-                    <Input id="firstName" placeholder="First Name" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="middleName">Middle Name</Label>
-                    <Input id="middleName" placeholder="Middle Name" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="lastName">Last Name</Label>
-                    <Input id="lastName" placeholder="Last Name" />
-                  </div>
-                </div>
-                
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="businessName">Business Name</Label>
-                    <Input id="businessName" placeholder="Business Name" />
-                  </div>
+                <Tabs defaultValue="user" className="w-full">
+                  <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="user">User Registration</TabsTrigger>
+                    <TabsTrigger value="admin">Admin Registration</TabsTrigger>
+                  </TabsList>
                   
-                  <div className="grid grid-cols-3 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="country">Country</Label>
-                      <Input id="country" placeholder="Country" />
+                  <TabsContent value="user" className="space-y-4">
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="userFirstName">First Name</Label>
+                        <Input id="userFirstName" placeholder="First Name" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="userMiddleName">Middle Name</Label>
+                        <Input id="userMiddleName" placeholder="Middle Name" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="userLastName">Last Name</Label>
+                        <Input id="userLastName" placeholder="Last Name" />
+                      </div>
                     </div>
+                    
                     <div className="space-y-2">
-                      <Label htmlFor="city">City</Label>
-                      <Input id="city" placeholder="City" />
+                      <Label htmlFor="userBusinessName">Business Name</Label>
+                      <Input id="userBusinessName" placeholder="Business Name" />
                     </div>
+                    
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="userCountry">Country</Label>
+                        <Input id="userCountry" placeholder="Country" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="userCity">City</Label>
+                        <Input id="userCity" placeholder="City" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="userState">State</Label>
+                        <Input id="userState" placeholder="State" />
+                      </div>
+                    </div>
+                    
                     <div className="space-y-2">
-                      <Label htmlFor="state">State</Label>
-                      <Input id="state" placeholder="State" />
+                      <Label htmlFor="userEmail">Email Id</Label>
+                      <Input id="userEmail" type="email" placeholder="Email Id" />
                     </div>
-                  </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="userPhone">Phone Number</Label>
+                      <Input id="userPhone" placeholder="Phone Number" />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="userPassword">Password</Label>
+                      <Input id="userPassword" type="password" placeholder="Create Password" />
+                    </div>
+                    
+                    <Button className="bg-primary hover:bg-primary/90 w-full">
+                      REGISTER AS USER
+                    </Button>
+                  </TabsContent>
                   
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="streetNumber">Street Number</Label>
-                      <Input id="streetNumber" placeholder="Street Number" />
+                  <TabsContent value="admin" className="space-y-4">
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="adminFirstName">First Name</Label>
+                        <Input id="adminFirstName" placeholder="First Name" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="adminMiddleName">Middle Name</Label>
+                        <Input id="adminMiddleName" placeholder="Middle Name" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="adminLastName">Last Name</Label>
+                        <Input id="adminLastName" placeholder="Last Name" />
+                      </div>
                     </div>
+                    
                     <div className="space-y-2">
-                      <Label htmlFor="pinCode">Pin code</Label>
-                      <Input id="pinCode" placeholder="Pin code" />
+                      <Label htmlFor="adminBusinessName">Business Name</Label>
+                      <Input id="adminBusinessName" placeholder="Business Name" />
                     </div>
-                  </div>
+                    
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="adminGst">GST Number</Label>
+                        <Input id="adminGst" placeholder="GST Number" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="adminPan">Pan Card Number</Label>
+                        <Input id="adminPan" placeholder="Pan Card Number" />
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="adminEmail">Admin Email Id</Label>
+                      <Input id="adminEmail" type="email" placeholder="Admin Email Id" />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="adminPhone">Phone Number</Label>
+                      <Input id="adminPhone" placeholder="Phone Number" />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="adminPassword">Admin Password</Label>
+                      <Input id="adminPassword" type="password" placeholder="Create Admin Password" />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="adminCode">Admin Access Code</Label>
+                      <Input id="adminCode" type="text" placeholder="Enter Admin Access Code" />
+                    </div>
+                    
+                    <Button className="bg-primary hover:bg-primary/90 w-full">
+                      REGISTER AS ADMIN
+                    </Button>
+                  </TabsContent>
                   
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email Id</Label>
-                    <Input id="email" type="email" placeholder="Email Id" />
-                  </div>
-                  
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="phone">Phone Number</Label>
-                      <Input id="phone" placeholder="Phone Number" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="altPhone">Alternative Phone Number</Label>
-                      <Input id="altPhone" placeholder="Alternative Phone Number" />
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="gst">GST Number</Label>
-                      <Input id="gst" placeholder="GST Number" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="aadhaar">Aadhaar Number</Label>
-                      <Input id="aadhaar" placeholder="Aadhaar Number" />
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="pan">Pan Card Number</Label>
-                      <Input id="pan" placeholder="Pan Card Number" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="certificate">Certificate Number</Label>
-                      <Input id="certificate" placeholder="Certificate Number" />
-                    </div>
-                  </div>
-                  
-                  <Button className="bg-primary hover:bg-primary/90 w-full">
-                    REGISTER
-                  </Button>
-                  
-                  <p className="text-center text-sm text-muted-foreground">
+                  <p className="text-center text-sm text-muted-foreground mt-4">
                     Have you already an account?{" "}
                     <Link to="/auth/signin" className="text-primary hover:underline">
                       Sign in Here
                     </Link>
                   </p>
-                </div>
+                </Tabs>
               </div>
             </div>
             
