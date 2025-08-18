@@ -13,10 +13,11 @@ const Navigation = () => {
         <div className="hidden md:flex items-center space-x-8">
           <Link to="/" className="text-foreground hover:text-primary">Profile</Link>
           <Link to="/stock" className="text-foreground hover:text-primary">Stock</Link>
-          <Link to="/feedback" className="text-foreground hover:text-primary">Customer</Link>
-          <Link to="/plans" className="text-foreground hover:text-primary">Payment</Link>
+          <Link to="/billing" className="text-foreground hover:text-primary">Billing</Link>
+          <Link to="/plans" className="text-foreground hover:text-primary">Plans</Link>
           <Link to="/analytics" className="text-foreground hover:text-primary">Reports</Link>
-          <Link to="/analytics" className="text-foreground hover:text-primary">Sales</Link>
+          <Link to="/customers" className="text-foreground hover:text-primary">Reviews</Link>
+          <Link to="/feedback" className="text-foreground hover:text-primary">Feedback</Link>
         </div>
 
         <div className="flex items-center space-x-4">

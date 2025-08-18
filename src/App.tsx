@@ -12,6 +12,8 @@ import Stock from "./pages/dashboard/Stock";
 import Plans from "./pages/dashboard/Plans";
 import Analytics from "./pages/dashboard/Analytics";
 import Feedback from "./pages/dashboard/Feedback";
+import Billing from "./pages/dashboard/Billing";
+import Customers from "./pages/dashboard/Customers";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +34,8 @@ const App = () => (
           <Route path="/analytics" element={<Analytics />} />
           <Route path="/reports" element={<Analytics />} />
           <Route path="/feedback" element={<Feedback />} />
+          <Route path="/billing" element={<Billing />} />
+          <Route path="/customers" element={<Customers />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
